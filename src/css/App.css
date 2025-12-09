@@ -1,0 +1,837 @@
+/* --- 💥 TAILWIND DIRECTIVES START 💥 --- */
+/* These three lines inject all of Tailwind's base styles, component styles, and utility classes. */
+
+/* --- 💥 TAILWIND DIRECTIVES END 💥 --- */
+
+
+/* --- RESET & MODERN GLOBAL STYLES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Color Palette (Material Inspired) */
+    --primary-color: #25619B;    /* New Primary: Dark Blue */
+    --primary-light: #5c86b6;    /* Derived Lighter Shade */
+    --primary-dark: #1e4e7e;    /* Derived Darker Shade */
+    --secondary-color: #52A46B;   /* New Secondary: Green Accent */
+    --sidebar-bg: #263238;     /* Darker Slate Gray */
+    --main-bg: #eceff1;       /* Very light, clean background */
+    --surface-bg: #ffffff;     /* Card/Content surface */
+    --text-light: #cfd8dc;     /* Light text for dark backgrounds */
+    --text-dark: #37474f;      /* Dark slate text */
+    --danger-color: #e53935;
+    --success-color: #43a047;
+    
+    /* Typography */
+    font-family: 'Inter', 'Roboto', sans-serif; 
+}
+
+body {
+    color: var(--text-dark);
+    line-height: 1.5;
+    /* Ensure smooth transitions globally */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- Shadow Helper Mixins (Material Elevation) --- */
+/* Refined shadows for more subtle material depth */
+.shadow-1 {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+}
+.shadow-2 {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.12);
+}
+
+
+/* --- 1. ADMIN CONTAINER (FLEX LAYOUT) --- */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--main-bg);
+}
+
+/* 1. Static Sidebar Styles (Corresponding to AdminLayout.jsx changes) */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    /* Subtle shadow at the edge */
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 10px;
+}
+.sidebar-header h3 {
+    color: var(--primary-light);
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+/* Nav Links Styling */
+.sidebar-nav {
+    flex-grow: 1; 
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 24px;
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s, border-left 0.2s, box-shadow 0.2s;
+    border-left: 4px solid transparent;
+}
+
+/* New style for icon placeholder */
+.nav-icon {
+    margin-right: 12px;
+    font-size: 1.2em;
+    width: 20px; /* Standardize icon size */
+    text-align: center;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Slightly brighter hover */
+    color: white;
+}
+
+.nav-link.active {
+    /* Updated rgba for new primary color: #25619B */
+    background-color: rgba(37, 97, 155, 0.25); 
+    color: var(--primary-light); 
+    border-left: 4px solid var(--secondary-color); /* Use secondary color for strong highlight */
+    font-weight: 700;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.logout-button {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.logout-button:hover {
+    background-color: #c62828;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.logout-button:active {
+    transform: scale(0.98);
+}
+.logout-button:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}
+
+
+/* --- 3. MAIN CONTENT STYLES --- */
+.main-content {
+    flex-grow: 1; 
+    padding: 30px; 
+    overflow-y: auto; 
+}
+
+.main-content h1 {
+    font-weight: 400; /* Slightly heavier weight for improved readability */
+    color: var(--primary-dark);
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--primary-light); /* Better visual separation */
+    padding-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Card Style for content blocks */
+.main-content > div:not(.data-table-container) {
+    background-color: var(--surface-bg);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08); /* shadow-1 */
+    transition: box-shadow 0.3s;
+}
+.main-content > div:hover:not(.data-table-container) {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.12); /* shadow-2 */
+}
+
+/* --- NEW DASHBOARD STYLES --- */
+.dashboard-grid {
+    display: grid;
+    /* Responsive grid: min 280px wide columns, scaling up */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.metric-card {
+    /* Inherits general card styling from .main-content > div rule (if used as child), but we refine it */
+    background-color: var(--surface-bg);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+    transition: box-shadow 0.3s, transform 0.3s;
+    border-left: 5px solid var(--primary-color); /* Left border accent */
+}
+.metric-card:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transform: translateY(-2px); /* Subtle lift effect */
+}
+
+.metric-card h4 {
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+.metric-card .metric-value {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--primary-dark);
+    display: block; /* Ensure value is on its own line */
+}
+
+/* Specific colors for metrics */
+.metric-card.users { border-left-color: var(--primary-light); }
+.metric-card.orders { border-left-color: var(--secondary-color); }
+.metric-card.revenue { border-left-color: var(--danger-color); }
+/* --- END DASHBOARD STYLES --- */
+
+
+/* --- 4. LOGIN FORM STYLES --- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--primary-light); 
+}
+
+.login-box {
+    background-color: var(--surface-bg);
+    padding: 40px;
+    border-radius: 10px; /* Slightly more rounded */
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 12px;
+    border: 1px solid #c8c8c8;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    /* Updated rgba for new primary color: #25619B */
+    box-shadow: 0 0 0 3px rgba(37, 97, 155, 0.4); 
+}
+
+.form-error {
+    color: var(--danger-color);
+    font-size: 0.85em;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.2s, box-shadow 0.2s; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.login-button:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.login-button:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+.login-button:disabled {
+    background-color: #bdbdbd;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- 5. DATA TABLE STYLES (for Users.jsx) --- */
+.data-table-container {
+    /* SCROLLABLE TABLE CONTENT AREA */
+    max-height: 60vh; /* Max height before vertical scrolling starts */
+    overflow-y: auto; /* IMPORTANT: Enables vertical scrolling for the table body */
+    overflow-x: auto; /* Retains horizontal scrolling if table is too wide */
+    
+    /* Visual Container Styling (Moved from .data-table for better scroll look) */
+    background-color: var(--surface-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px; 
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* shadow-1 */
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0; /* Lighter border */
+}
+
+.data-table th {
+    /* STICKY HEADER FOR SCROLLABLE CONTAINER */
+    position: sticky; /* Makes the header stick inside the scrollable container */
+    top: 0; /* Sticks it to the top of the .data-table-container */
+    z-index: 10; /* Ensures header is above scrolling rows */
+    background-color: var(--main-bg); /* Match table background */
+    
+    /* Typography */
+    font-weight: 600;
+    color: var(--primary-dark);
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.data-table tbody tr:hover {
+    background-color: #f7f9fb;
+    cursor: default;
+}
+
+.status-badge {
+    padding: 6px 12px; /* Slightly larger badge */
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: white;
+    min-width: 90px;
+    text-align: center;
+    display: inline-block;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.active {
+    background-color: var(--success-color);
+}
+
+.status-badge.inactive {
+    background-color: var(--danger-color);
+}
+
+/* --- 6. RESPONSIVENESS (Mobile/Tablet) --- */
+@media (max-width: 768px) {
+    .admin-container {
+        flex-direction: column; 
+    }
+    
+    .sidebar {
+        width: 100%; 
+        height: auto;
+        flex-direction: row; 
+        justify-content: space-between;
+        align-items: center;
+        padding: 0;
+        position: sticky;
+        top: 0;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Keep header visible */
+    .sidebar-header {
+        padding: 15px 20px;
+        border-bottom: none;
+    }
+    
+    /* On small screens, navigation usually switches to a hidden drawer or bottom bar */
+    .sidebar-nav {
+        display: none; 
+    }
+    
+    /* Footer hidden to save space */
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px; /* Less padding on very small screens */
+        margin-top: 0;
+    }
+
+    .main-content h1 {
+        margin-top: 10px;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+    }
+
+    .table-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    /* Mobile grouping: search and dropdown stay together */
+    .filter-group {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+    }
+    .filter-group > * {
+        flex-grow: 1; /* Make elements inside the group share width */
+    }
+    .table-search-input {
+        width: 100%;
+        max-width: 100%;
+    }
+    .form-select {
+        min-width: 100px;
+    }
+    
+    /* Data table cells become smaller */
+    .data-table th, .data-table td {
+        padding: 12px 15px;
+    }
+
+    /* Responsive Grid for Dashboard */
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+    }
+}
+
+
+/* 🔍 Search input */
+.table-search-input {
+    width: 250px;
+    padding: 10px 15px; /* Increased padding */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px; /* Slightly larger font */
+    margin-bottom: 0; /* Managed by table-controls gap */
+    background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Hover/Focus (Fixing the incorrect RGBA color here) */
+.table-search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 97, 155, 0.4); 
+}
+
+/* --- New Dropdown/Select Styling (form-select) --- */
+.form-select {
+    padding: 10px 15px; /* Matches table-search-input padding */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: var(--surface-bg);
+    color: var(--text-dark);
+    /* Remove default OS styling and add a custom arrow using SVG */
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2337474f'%3E%3Cpath d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    cursor: pointer;
+    min-width: 120px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 97, 155, 0.4);
+}
+
+
+/* 📄 Pagination container */
+.table-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Pagination Buttons */
+.pagination-btn {
+    padding: 10px 16px; /* Slightly larger hit area */
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    background: var(--surface-bg);
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Hover */
+.pagination-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary-dark);
+}
+
+/* Disabled state */
+.pagination-btn:disabled {
+    background: #f5f5f5;
+    border-color: #e0e0e0;
+    color: #9e9e9e;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.pagination-btn:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+
+/* Styling the container for the buttons */
+.data-table td:last-child {
+    white-space: nowrap; 
+}
+
+/* Base style for all action buttons */
+.action-btn {
+    /* Reset */
+    border: none;
+    cursor: pointer;
+    font-size: 13px; /* Slightly smaller text */
+    font-weight: 600;
+    text-transform: uppercase;
+    
+    /* Material Design Aesthetics */
+    padding: 8px 12px;
+    margin-left: 8px;
+    border-radius: 4px; 
+    transition: all 0.2s ease-in-out;
+    
+    /* Elevation via box-shadow */
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14),
+                0 3px 1px -2px rgba(0, 0, 0, 0.12),
+                0 1px 5px 0 rgba(0, 0, 0, 0.20);
+}
+
+/* Edit Button Styling (Primary/Accent Color) */
+.edit-btn {
+    /* Uses new primary color */
+    background-color: var(--primary-color); 
+    color: white;
+}
+
+.edit-btn:hover {
+    /* Uses new primary dark shade */
+    background-color: var(--primary-dark);
+    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, 0.14),
+                0 1px 10px 0 rgba(0, 0, 0, 0.12),
+                0 2px 4px -1px rgba(0, 0, 0, 0.30);
+}
+
+/* Delete Button Styling (Warning/Error Color) */
+.delete-btn {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c62828;
+    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, 0.14),
+                0 1px 10px 0 rgba(0, 0, 0, 0.12),
+                0 2px 4px -1px rgba(0, 0, 0, 0.30);
+}
+.action-btn:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+
+/* Modal Backdrop (covers the whole screen) */
+.modal-backdrop {
+    /* 1. Positioning & Coverage */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    
+    /* 2. Layering & Background */
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent overlay */
+    z-index: 1000; /* Ensure it's above everything else */
+    
+    /* 3. Centering the Modal Content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* 4. **Crucial for Scrollability:** Allow the backdrop itself to scroll */
+    overflow-y: auto; 
+    padding: 20px; /* Padding for small screens/tall content */
+}
+
+/* Modal Content Box */
+.modal-content {
+   /* Basic Styling */
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    width: 90%; 
+    max-width: 500px; /* Standard modal size */
+    
+    /* **Crucial for Scrollability:** Set maximum height */
+    max-height: 90vh; /* Limits height to 90% of the viewport height */
+    
+    /* **Crucial for Scrollability:** Allow internal scrolling */
+    overflow-y: auto; 
+    
+    /* Prevent the modal from collapsing/stretching unexpectedly */
+    margin: auto;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--primary-light);
+    color: var(--primary-dark);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* Form Styling */
+.modal-content label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.modal-content input, .modal-content select { /* Added select for completeness */
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.modal-content input:focus, .modal-content select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(37, 97, 155, 0.25);
+}
+
+/* Modal Action Buttons */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* Re-styled generic button */
+.modal-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.modal-btn.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.modal-btn.primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.modal-btn.secondary {
+    background-color: #e0e0e0;
+    color: var(--text-dark);
+}
+.modal-btn.secondary:hover {
+    background-color: #bdbdbd;
+}
+.modal-btn:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+
+.table-controls {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    width: 100%; 
+    margin-bottom: 20px; 
+}
+
+/* Group for Search and Filters (Dropdown will sit here) */
+.filter-group {
+    display: flex;
+    gap: 15px; /* Spacing between dropdown and search */
+    align-items: center;
+}
+
+.table-controls .table-search-input {
+    width: 300px; 
+    max-width: none; /* Removed max-width restriction here */
+}
+/* Ensure the action button on the right is styled and visible */
+.table-controls .action-btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-container {
+    display: flex; /* Helps manage the sidebar and main content layout */
+}
+
+/* 2. Sidebar styles previously moved for quick fix (keeping them here for structure) */
+.sidebar {
+    width: 250px; 
+    /* The rest of the visual styles are defined earlier in section 2 */
+}
+
+.main-content {
+    flex-grow: 1;
+}
+
+/* General container for image sections */
+.image-gallery-section {
+    margin-top: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Flexbox/Grid for the gallery layout */
+.image-gallery {
+    display: flex; /* or grid */
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Individual image container */
+.image-gallery-item {
+    position: relative;
+    width: 100px; /* fixed size for consistency */
+    height: 100px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Image styling */
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ensures image covers the box without distortion */
+    display: block;
+}
+
+/* Delete button overlay */
+.delete-overlay-btn {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background-color: rgba(220, 53, 69, 0.8); /* Red background with transparency */
+    color: white;
+    border: none;
+    padding: 2px 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 0 4px 0 4px;
+    line-height: 1;
+    transition: background-color 0.2s;
+}
+
+.delete-overlay-btn:hover {
+    background-color: rgba(220, 53, 69, 1);
+}
+
+/* Custom file input styling */
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.file-input-hidden {
+    /* Hide the actual file input */
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
+
+.file-input-custom-btn {
+    display: inline-block;
+    padding: 4px 15px;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--primary-dark) 0.2s;
+    margin-left:20px;
+}
+
